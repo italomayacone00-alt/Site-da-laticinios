@@ -1,0 +1,450 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Laticínios Catolé - O Sabor da Nossa Terra</title>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+    <style>
+        /* --- CONFIGURAÇÕES GERAIS E VARIÁVEIS --- */
+        :root {
+            --primary-blue: #0066CC;       
+            --dark-blue: #004C99;          
+            --accent-yellow: #FFC107;      
+            --text-dark: #333333;          
+            --text-light: #666666;         
+            --white: #ffffff;              
+            --bg-light: #f9fbfd;           
+        }
+
+        html { scroll-behavior: smooth; }
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            overflow-x: hidden; 
+            background-color: var(--white);
+            color: var(--text-dark);
+        }
+
+        /* --- 1. CABEÇALHO (NAVBAR) --- */
+        .header {
+            position: fixed;
+            top: 0; left: 0; width: 100%;
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(8px); 
+            box-shadow: 0 2px 15px rgba(0, 0, 0, 0.05);
+            z-index: 1000;
+            padding: 10px 0;
+            transition: all 0.3s ease;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .nav-logo-container { display: flex; align-items: center; }
+        .nav-logo-img { height: 70px; width: auto; }
+
+        .nav-menu { display: flex; list-style: none; gap: 30px; }
+        .nav-link {
+            text-decoration: none; color: var(--text-dark);
+            font-weight: 600; font-size: 16px; text-transform: uppercase;
+            transition: color 0.3s;
+        }
+        .nav-link:hover { color: var(--primary-blue); }
+
+        /* --- 2. HERO SECTION --- */
+        .hero {
+            position: relative; height: 100vh; min-height: 600px;
+            display: flex; align-items: center; justify-content: center; overflow: hidden;
+        }
+
+        .hero-background {
+            position: absolute; top: 0; left: 0; width: 100%; height: 100%;
+            background-image: url('https://img.freepik.com/fotos-gratis/rebanho-de-vacas-produzindo-leite-para-queijo-gruyere-na-franca-na-primavera_181624-46072.jpg?semt=ais_hybrid&w=740&q=80');
+            background-size: cover; background-position: center; z-index: 1;
+        }
+
+        .hero-overlay {
+            position: absolute; top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(0, 0, 0, 0.3); z-index: 2;
+        }
+
+        .hero-content {
+            position: relative; z-index: 10; text-align: center;
+            animation: fadeInUp 1.2s ease; margin-top: -40px; 
+        }
+
+        .hero-logo-img {
+            width: 350px; height: auto; max-width: 90%;
+            filter: drop-shadow(0 10px 20px rgba(0,0,0,0.3)); margin-bottom: 10px;
+        }
+
+        .hero-title {
+            font-size: 48px; font-weight: 800; color: var(--white);
+            text-shadow: 0 3px 10px rgba(0, 0, 0, 0.5); margin: 0;
+            text-transform: uppercase; letter-spacing: 1px;
+        }
+
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .wave-container {
+            position: absolute; bottom: -2px; left: 0; width: 100%;
+            overflow: hidden; line-height: 0; z-index: 5;
+        }
+        .wave {
+            position: relative; display: block; width: 200%; height: 180px; 
+            animation: wave-animation 15s linear infinite;
+        }
+        .wave path { fill: var(--white); }
+        @keyframes wave-animation {
+            0% { transform: translateX(0); }
+            50% { transform: translateX(-25%); }
+            100% { transform: translateX(0); }
+        }
+
+        /* --- ESTILOS DE SEÇÃO PADRÃO --- */
+        section { padding: 80px 0; }
+        
+        .section-header { text-align: center; margin-bottom: 60px; }
+        .section-title {
+            font-size: 38px; color: var(--primary-blue); font-weight: 700;
+            position: relative; display: inline-block;
+        }
+        .section-title::after {
+            content: ''; display: block; width: 60px; height: 4px;
+            background: var(--accent-yellow); margin: 10px auto 0; border-radius: 2px;
+        }
+
+        /* --- 3. SEÇÃO EMPRESA --- */
+        .section-empresa { background-color: var(--white); position: relative; z-index: 6; }
+
+        .about-grid {
+            display: grid; grid-template-columns: 1fr 1fr; gap: 60px;
+            align-items: center; margin-bottom: 100px;
+        }
+        .about-text p {
+            margin-bottom: 20px; font-size: 16px; line-height: 1.8;
+            color: var(--text-light); text-align: justify;
+        }
+        .about-image img {
+            width: 100%; border-radius: 20px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.15); transition: transform 0.3s;
+        }
+        .about-image img:hover { transform: scale(1.02); }
+
+        .mvv-container {
+            display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 30px;
+        }
+        .mvv-card {
+            background: var(--bg-light); padding: 40px 30px;
+            border-radius: 15px; text-align: center; border: 1px solid #eef;
+            transition: all 0.3s ease;
+        }
+        .mvv-card:hover {
+            transform: translateY(-10px); background: white;
+            box-shadow: 0 15px 30px rgba(0, 102, 204, 0.1); border-color: var(--primary-blue);
+        }
+        .icon-box {
+            font-size: 40px; margin-bottom: 20px; background: white;
+            width: 80px; height: 80px; line-height: 80px; border-radius: 50%;
+            margin-inline: auto; box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+            color: var(--primary-blue);
+        }
+        .mvv-card h3 { color: var(--primary-blue); margin-bottom: 15px; font-size: 22px; }
+        .values-list { list-style: none; padding: 0; text-align: left; display: inline-block; }
+        .values-list li {
+            margin-bottom: 8px; padding-bottom: 8px;
+            border-bottom: 1px solid #eee; color: var(--text-light);
+        }
+
+        /* --- 4. SEÇÃO PRODUTOS --- */
+        .section-produtos { background-color: #f4f8fb; }
+
+        .products-grid {
+            display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 30px;
+        }
+        .product-card {
+            background: white; border-radius: 15px; overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05); transition: transform 0.3s; text-align: center;
+        }
+        .product-card:hover { transform: translateY(-10px); box-shadow: 0 15px 30px rgba(0,0,0,0.1); }
+        .product-image {
+            width: 100%; height: 200px; object-fit: cover; background-color: #eee;
+        }
+        .product-info { padding: 25px 20px; }
+        .product-info h3 { color: var(--primary-blue); margin-bottom: 10px; font-size: 20px; }
+        .product-info p { font-size: 14px; color: var(--text-light); margin-bottom: 20px; line-height: 1.5; }
+        
+        .btn-produto {
+            display: inline-block; padding: 8px 25px;
+            border: 2px solid var(--primary-blue); color: var(--primary-blue);
+            border-radius: 25px; text-decoration: none; font-weight: 600; font-size: 14px;
+            transition: all 0.3s;
+        }
+        .btn-produto:hover { background-color: var(--primary-blue); color: white; }
+
+        /* --- 5. SEÇÃO CONTATO E LOCALIZAÇÃO --- */
+        .section-contato {
+            background-color: var(--white);
+            padding-bottom: 0; /* Mapa encosta no footer */
+        }
+
+        /* Cards de Contato */
+        .contact-info-cards {
+            display: flex; justify-content: center; gap: 30px;
+            flex-wrap: wrap; margin-bottom: 60px; /* Mais espaço antes do título do mapa */
+        }
+        .contact-card {
+            flex: 1; min-width: 250px; max-width: 350px;
+            background: var(--bg-light); padding: 30px;
+            border-radius: 10px; text-align: center; border: 1px solid #eef;
+        }
+        .contact-card h4 { color: var(--primary-blue); margin-bottom: 10px; font-size: 18px; }
+        .contact-card p { color: var(--text-light); font-size: 15px; }
+
+        /* Novo Título acima do Mapa para Organização */
+        .map-section-header {
+            text-align: center;
+            margin-bottom: 30px;
+            padding: 0 20px;
+        }
+        .map-section-title {
+            font-size: 28px;
+            color: var(--primary-blue);
+            font-weight: 700;
+            margin-bottom: 10px;
+        }
+        .map-section-subtitle {
+            color: var(--text-light);
+            font-size: 16px;
+        }
+
+        /* Mapa e Container */
+        .location-container {
+            position: relative; width: 100%; height: 450px; box-shadow: none; 
+        }
+
+        .address-box {
+            position: absolute; top: 30px; left: 30px;
+            background: white; padding: 30px; border-radius: 15px;
+            width: 320px; box-shadow: 0 10px 30px rgba(0,0,0,0.2); z-index: 10;
+        }
+        .address-box h3 {
+            color: var(--primary-blue); margin-bottom: 15px; font-size: 20px;
+        }
+        .address-box p {
+            font-size: 14px; color: var(--text-light); margin-bottom: 10px; line-height: 1.6;
+        }
+
+        /* --- RODAPÉ --- */
+        footer {
+            background: var(--primary-blue); color: white;
+            text-align: center; padding: 25px; font-size: 14px;
+        }
+
+        /* --- RESPONSIVIDADE --- */
+        @media (max-width: 768px) {
+            .nav-menu { display: none; }
+            .header { padding: 15px 0; }
+            .nav-logo-img { height: 50px; }
+            .hero-title { font-size: 32px; padding: 0 10px; }
+            .hero-logo-img { width: 250px; }
+            .about-grid { grid-template-columns: 1fr; }
+            .about-image { order: -1; } 
+            
+            .location-container { height: auto; display: flex; flex-direction: column-reverse; }
+            .location-container iframe { height: 300px; }
+
+            .address-box {
+                position: relative; top: 0; left: 0; width: 100%;
+                box-shadow: none; border-radius: 0;
+                background: var(--bg-light); margin-bottom: 0;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <header class="header">
+        <div class="container header-content">
+            <a href="#" class="nav-logo-container">
+                <img src="./image_0.png" alt="Laticínios Catolé" class="nav-logo-img">
+            </a>
+            <nav>
+                <ul class="nav-menu">
+                    <li><a href="#home" class="nav-link">Início</a></li>
+                    <li><a href="#empresa" class="nav-link">Empresa</a></li>
+                    <li><a href="#produtos" class="nav-link">Produtos</a></li>
+                    <li><a href="#contato" class="nav-link">Contato</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <section id="home" class="hero">
+        <div class="hero-background"></div>
+        <div class="hero-overlay"></div>
+        <div class="hero-content">
+            <img src="./image_0.png" alt="Laticínios Catolé" class="hero-logo-img">
+            <h1 class="hero-title">O Sabor da Nossa Terra</h1>
+        </div>
+        <div class="wave-container">
+            <svg class="wave" viewBox="0 0 1200 120" preserveAspectRatio="none">
+                <path d="M0,50 C200,80 400,20 600,50 C800,80 1000,20 1200,50 L1200,120 L0,120 Z"></path>
+            </svg>
+        </div>
+    </section>
+
+    <section id="empresa" class="section-empresa">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">Nossa História</h2>
+            </div>
+            <div class="about-grid">
+                <div class="about-text">
+                    <h3 style="color: var(--text-dark); margin-bottom: 15px; font-size: 24px;">Tradição e Qualidade</h3>
+                    <p>A <strong>Laticínios Catolé</strong> nasceu do sonho de levar o verdadeiro sabor do campo para a mesa das famílias brasileiras. Situada no coração do sertão, nossa empresa combina a tradição artesanal com tecnologia de ponta para garantir produtos de excelência.</p>
+                    <p>Há mais de 20 anos, trabalhamos lado a lado com produtores locais, valorizando a economia regional e garantindo que cada gota de leite tenha a pureza que você merece.</p>
+                </div>
+                <div class="about-image">
+                    <img src="https://images.unsplash.com/photo-1621263764928-df1444c5e859?q=80&w=1000&auto=format&fit=crop" alt="Produção de Queijos">
+                </div>
+            </div>
+            <div class="mvv-container">
+                <div class="mvv-card">
+                    <div class="icon-box">🎯</div>
+                    <h3>Missão</h3>
+                    <p>Produzir alimentos lácteos saudáveis e saborosos, valorizando a matéria-prima regional e promovendo o bem-estar dos nossos consumidores.</p>
+                </div>
+                <div class="mvv-card">
+                    <div class="icon-box">👁️</div>
+                    <h3>Visão</h3>
+                    <p>Ser referência regional em qualidade e inovação no setor de laticínios, expandindo fronteiras sem perder a essência do sabor caseiro.</p>
+                </div>
+                <div class="mvv-card">
+                    <div class="icon-box">🤝</div>
+                    <h3>Valores</h3>
+                    <ul class="values-list">
+                        <li>Qualidade em primeiro lugar</li>
+                        <li>Respeito ao meio ambiente</li>
+                        <li>Valorização do produtor rural</li>
+                        <li>Ética e transparência</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="produtos" class="section-produtos">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">Nossos Produtos</h2>
+                <p style="margin-top: 15px; color: #666;">Do campo direto para sua mesa.</p>
+            </div>
+            <div class="products-grid">
+                <div class="product-card">
+                    <img src="https://images.unsplash.com/photo-1559598467-f8b76c8155d0?auto=format&fit=crop&w=500&q=80" alt="Leite" class="product-image">
+                    <div class="product-info">
+                        <h3>Leite Fresco</h3>
+                        <p>Leite integral pasteurizado, rico em nutrientes e com o sabor puro da fazenda.</p>
+                        <a href="#contato" class="btn-produto">Encomendar</a>
+                    </div>
+                </div>
+                <div class="product-card">
+                    <img src="https://images.unsplash.com/photo-1486297678162-eb2a19b0a32d?auto=format&fit=crop&w=500&q=80" alt="Queijo" class="product-image">
+                    <div class="product-info">
+                        <h3>Queijo Coalho</h3>
+                        <p>O tradicional queijo coalho do sertão, perfeito para assar na brasa ou na chapa.</p>
+                        <a href="#contato" class="btn-produto">Encomendar</a>
+                    </div>
+                </div>
+                <div class="product-card">
+                    <img src="https://images.unsplash.com/photo-1589985270826-4b7bb135bc9d?auto=format&fit=crop&w=500&q=80" alt="Manteiga" class="product-image">
+                    <div class="product-info">
+                        <h3>Manteiga da Terra</h3>
+                        <p>Feita artesanalmente com creme de leite fresco, sabor marcante e cor dourada.</p>
+                        <a href="#contato" class="btn-produto">Encomendar</a>
+                    </div>
+                </div>
+                <div class="product-card">
+                    <img src="https://images.unsplash.com/photo-1563576451770-4f3f58b91276?auto=format&fit=crop&w=500&q=80" alt="Iogurte" class="product-image">
+                    <div class="product-info">
+                        <h3>Iogurte Natural</h3>
+                        <p>Cremoso e nutritivo, disponível nas versões natural e com frutas da estação.</p>
+                        <a href="#contato" class="btn-produto">Encomendar</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="contato" class="section-contato">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">Fale Conosco</h2>
+                <p style="margin-top: 15px; color: #666;">Tire suas dúvidas ou faça seu pedido.</p>
+            </div>
+
+            <div class="contact-info-cards">
+                <div class="contact-card">
+                    <h4>📞 Atendimento</h4>
+                    <p>(83) 9999-0000</p>
+                    <p>Seg a Sex: 08h - 17h</p>
+                </div>
+                <div class="contact-card">
+                    <h4>📧 E-mail</h4>
+                    <p>vendas@laticinioscatole.com.br</p>
+                    <p>contato@laticinioscatole.com.br</p>
+                </div>
+            </div>
+
+            <div class="map-section-header">
+                <h3 class="map-section-title">Nossa Localização</h3>
+                <p class="map-section-subtitle">Venha conhecer nossa fábrica e loja física.</p>
+            </div>
+        </div>
+
+        <div class="location-container">
+            <div class="address-box">
+                <h3>📍 Laticínios Catolé</h3>
+                <p><strong>Endereço:</strong><br>Rodovia PB-323, Zona Rural<br>Catolé do Rocha - PB</p>
+                <p><strong>Telefone:</strong><br>(83) 9999-0000</p>
+                <hr style="margin: 10px 0; border: 0; border-top: 1px solid #eee;">
+                <p style="font-size: 12px; color: #999;">Segunda a Sexta: 08h às 17h</p>
+            </div>
+
+            <iframe 
+                src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d126921.4430697841!2d-37.82675567632274!3d-6.344945481387736!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x7a2fc7c12345678%3A0xabcdef1234567890!2sCatol%C3%A9%20do%20Rocha%2C%20PB!5e0!3m2!1spt-BR!2sbr!4v1700000000000!5m2!1spt-BR!2sbr" 
+                width="100%" 
+                height="100%" 
+                style="border:0;" 
+                allowfullscreen="" 
+                loading="lazy" 
+                referrerpolicy="no-referrer-when-downgrade">
+            </iframe>
+        </div>
+    </section>
+
+    <footer>
+        <p>© 2024 Laticínios Catolé. Todos os direitos reservados. O Sabor da Nossa Terra.</p>
+    </footer>
+
+</body>
+</html>
